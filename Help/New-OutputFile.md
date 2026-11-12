@@ -189,7 +189,7 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DateTimePartInOutputFileName
+### -DateTimePartValueInOutputFileName
 Set to date and time which should be used in output file name, by default current date and time is used
 
 ```yaml
@@ -290,4 +290,3 @@ Full license text: https://opensource.org/licenses/MIT
 [https://github.com/it-praktyk/New-OutputObject](https://github.com/it-praktyk/New-OutputObject)
 
 [https://www.linkedin.com/in/sciesinskiwojciech](https://www.linkedin.com/in/sciesinskiwojciech)
-

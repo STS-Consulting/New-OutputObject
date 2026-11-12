@@ -87,7 +87,7 @@ Function intended for preparing a PowerShell custom object what contains e.g. fi
 |OutputFileNameStem|||
 |OutputFileNameSuffix|||
 |IncludeDateTimePartInOutputFileName|true|||
-|DateTimePartInOutputFileName| Get-Date ||
+|DateTimePartValueInOutputFileName| Get-Date ||
 |DateTimePartFormat|yyyyMMdd-HHmmss||
 |OutputFileNameExtension|txt||
 |NamePartsSeparator|-||

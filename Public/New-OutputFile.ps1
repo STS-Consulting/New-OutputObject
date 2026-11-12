@@ -38,7 +38,7 @@ function New-OutputFile {
     .PARAMETER IncludeDateTimePartInOutputFileName
     Set to TRUE if report file name should contains part based on date and time - format yyyyMMdd-HHmm is used
 
-    .PARAMETER DateTimePartInOutputFileName
+    .PARAMETER DateTimePartValueInOutputFileName
     Set to date and time which should be used in output file name, by default current date and time is used
 
     .PARAMETER DateTimePartFormat
@@ -163,7 +163,7 @@ function New-OutputFile {
         [parameter(Mandatory = $false)]
         [Bool]$IncludeDateTimePartInOutputFileName = $true,
         [parameter(Mandatory = $false)]
-        [Nullable[DateTime]]$DateTimePartInOutputFileName = $null,
+        [Nullable[DateTime]]$DateTimePartValueInOutputFileName = $null,
         [Parameter(Mandatory = $false)]
         [String]$DateTimePartFormat = 'yyyyMMdd-HHmmss',
         [parameter(Mandatory = $false)]
@@ -192,7 +192,7 @@ function New-OutputFile {
 
         IncludeDateTimePartInOutputObjectName = $IncludeDateTimePartInOutputFileName
 
-        DateTimePartInOutputObjectName        = $DateTimePartInOutputFileName
+        DateTimePartInOutputObjectName        = $DateTimePartValueInOutputFileName
 
         DateTimePartFormat                    = $DateTimePartFormat
 
@@ -214,8 +214,8 @@ function New-OutputFile {
 # SIG # Begin signature block
 # MIIcRAYJKoZIhvcNAQcCoIIcNTCCHDECAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDT/pqPxr1vn33E
-# sTd1lEnEwQr/tCgmq+iv/zRbW+zqBKCCFnYwggM4MIICIKADAgECAhBq68etXxgs
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAlCgFq+hNylKAi
+# Q3vWOzhTMQ15pY0PCKgCy3iqpGBdqqCCFnYwggM4MIICIKADAgECAhBq68etXxgs
 # l0IzUnGnriXYMA0GCSqGSIb3DQEBCwUAMDQxMjAwBgNVBAMMKUF1dGhlbnRpY29k
 # ZSBDb2RlU2lnbmluZ0NlcnQgMjYwOC4zMC4yMTM5MB4XDTI2MDgzMTA0MjkyNFoX
 # DTI3MDgzMTA0NDkyNFowNDEyMDAGA1UEAwwpQXV0aGVudGljb2RlIENvZGVTaWdu
@@ -339,28 +339,28 @@ function New-OutputFile {
 # dGljb2RlIENvZGVTaWduaW5nQ2VydCAyNjA4LjMwLjIxMzkCEGrrx61fGCyXQjNS
 # caeuJdgwDQYJYIZIAWUDBAIBBQCggYQwGAYKKwYBBAGCNwIBDDEKMAigAoAAoQKA
 # ADAZBgkqhkiG9w0BCQMxDAYKKwYBBAGCNwIBBDAcBgorBgEEAYI3AgELMQ4wDAYK
-# KwYBBAGCNwIBFTAvBgkqhkiG9w0BCQQxIgQgxGRxVIZ4ZGUvpQMEZyuWt/EYrj8Z
-# my61Fv013lb8kcowDQYJKoZIhvcNAQEBBQAEggEArVBnUTmePU8E9nZsBIbUUYAZ
-# PIPNUtmEUak5zqfobH3VdyPbqlkBF3P6URYz5eoAFcgrdKMTQjMV7Czv2I7pSkhL
-# GnTHvltcyVWqVI8T9du7G0pZnprIHy8SgrpVflb1umyJvzK1NlKOtBDm/ok0AMTz
-# eX0w/pQFjnrz1KGTOyWDsQfglhEu84P/Os1JE14x9fT6J6iPxBwQBcuSXI9w2nCT
-# dvaui14sxDtwpNLYzVYs9++3nGjGJsCa5PV+NGqhuMj9tkHIUpGn2Z31sm/x8o0C
-# pd302FyOWZiJpnf0tP1QxAzsuMEAtAg3f6grcZeqYuUe10zD2WjlhX/aGy1sE6GC
+# KwYBBAGCNwIBFTAvBgkqhkiG9w0BCQQxIgQgbiQ04fJ00J46RWUcVqfGS1ui5fD8
+# cpq6kLKX9c31WmMwDQYJKoZIhvcNAQEBBQAEggEAeYdcbCfmizZ7eJRuT/75eBW7
+# crkxNLeNtr1lfbHs7wicPfPl0raxEubNZ97YU0wavrk9gqeyhLF3Hoi2IMDgXQ09
+# 96D9JBtruWhN9muYwakxJZytp4jCqRpTv6njUotQUeqGlk3t1OmnPeji5kVEivKH
+# TP9OFS4sRIVj+Yg3QaabBpzFhk8m936Qt/BkRgD5uy6scgpJTzuhvvNfI6TwToZC
+# N1TLhIWtDZWRJpdpodCtvAc6tZZR6fSpR8kouHSOfXriz2i+fjPIUjfQCe3STG+H
+# VqF1WJf59PkWUHHJZiNcJDz7VrEgNea1f5/0SS/EONEjzPsKfIHGSqlz5G3aAaGC
 # AyYwggMiBgkqhkiG9w0BCQYxggMTMIIDDwIBATB9MGkxCzAJBgNVBAYTAlVTMRcw
 # FQYDVQQKEw5EaWdpQ2VydCwgSW5jLjFBMD8GA1UEAxM4RGlnaUNlcnQgVHJ1c3Rl
 # ZCBHNCBUaW1lU3RhbXBpbmcgUlNBNDA5NiBTSEEyNTYgMjAyNSBDQTECEAhP3DNP
 # fkVO28MPj/mSGDUwDQYJYIZIAWUDBAIBBQCgaTAYBgkqhkiG9w0BCQMxCwYJKoZI
-# hvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEwMjYwNDA2MDBaMC8GCSqGSIb3DQEJ
-# BDEiBCDRMMUgvg3u5oI94Dszans4J7n/7KVJBA1/W4rOATcSOzANBgkqhkiG9w0B
-# AQEFAASCAgB972H8BoS1aiRIffqKwkLjnzKxKzJgMQJ3iVvv7TcdbUP2ca2ViByF
-# Kr1loQl+REUiMppZABNgZJAMWuO37srS4MfjL8mewQUaH0yOpTwfLziDDXTdi0+y
-# V/vwN7ppi0mNczC+GU7bzTu3N/wXG03snLEVqvLaa51SoCcxVJ5iX0LpxQYHYRCr
-# CeGC3sHq1m5ZT9gRckk7EMCGP3HN4HOBLXdsXvtAG91Nfd2Bb8tHe2pYW9lKAVrM
-# LVN451JNor1P5vO6xlwhW7eqBu6CwKyIi3R0p0DLNdOGFmd5IPFzzIVkj7URP4Sw
-# apyXUKXjUbpOeJKAyKLIwHmNSjRmQbyylJYkoKACC8Nc6qB940XcFK5BftBJIMxh
-# EnFVoEpG3mDW/B9hclPG32XGdNFb38ZWzDNheImUwEkQK6QW0z9K0Nad8UginmML
-# m04BmDm6iWMsizKZfpuy4k8PV490onCHLYtvoVkqpoAghOk8OWGySNKvOfV5Jp19
-# NY9+rQbqUhT+GZUsjTB//mv1lYnWSBgfZgZaSMd7AsOPu8lXelKH/3KD1nIPD3xC
-# FnKDwlXq3waLy9NRh36n3FLzqUNrQk6PEo6FVc7kmwLEc+zpECZp1NCWl8T7JXlG
-# MqhLssdfJR3rXOqPk6qk9SPm8feFFfyD5z/1vYjQBYVbaoyuJbZd1g==
+# hvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjExMTIwNjA5MTJaMC8GCSqGSIb3DQEJ
+# BDEiBCAd9vhrY3wQsXDNgAKWlrJx2VgWlEIfQcgX05f9SvCsQTANBgkqhkiG9w0B
+# AQEFAASCAgBQjtEKVF5vWU3A4bzAipYc0Up6yg75GAN4fHd618/Pfo1ZztC8f/tm
+# XNHjyNt7cjj4mAW5/bxMAXEEIo+Np+uyEHy3cdZXoX6LiwtXKju0hxJyKUiIukwF
+# A2XOXSL4uzBhLymgT61Xgh1KBqBZyS4APxBpVtRcnxkGBq2sbP5aUnweH7khh/VM
+# MNB+Hw/3XbqoFLeXvqO5nZrb9FAFqPXo+rLhqLyPQgZ/xnPi5NUyPjjWEe/7uIwx
+# RX33uJVl0nYx4qrMEuQY7ctUQOLxGVk85pU2BphL55+GdUuvN1AG9eS3VB2BlKo4
+# 3ZhPN77EAQMUOyloNUgZUIhHh897D3pq3h8utLVA98p9bwUMroOz/7Ntz91GlNHM
+# NsDHqscXx99vyVNwhzeItgLkIhN4iQNwtFMktfn0y4NpwjPpNREZWFQfMdbZDG8a
+# eRMZ8S943+ge7xa85LKZqvPuq6F5gHmBQV19TNXY5XJ3WXdqCYgczLN5yyFetV1j
+# 35ux0NG1iG02n/BB+XnrE8l1xpGSgVMM46VUAnoyyP/k7ZcK0Uttbn2uga4UcoCN
+# cJEu1hX/8EVCLJzgq4U7TVJae6b/NlatCZEDonAl1wMhbLBP0ahqah93PxaRnyfV
+# idnPvhE5ggk7lP791TLR/FmLQ42lU9Mr1J5qJ8Z3oYaTGB4+oJsWgg==
 # SIG # End signature block
